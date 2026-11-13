@@ -462,6 +462,13 @@ item:
 
   # Enable authority based relations in item page
   showAuthorityRelations: false
+  # Third-party metrics badges on the simple item page. Each badge loads a script from the provider's CDN
+  # and is only shown when the provider knows the item (looked up by DOI, handle, PMID, ISBN, arXiv id or URI).
+  metrics:
+    altmetric:
+      enabled: true
+    plumx:
+      enabled: true
 # Community Page Config
 community:
   # Default tab to be shown when browsing a Community. Valid values are: comcols, search, or browse_<field>

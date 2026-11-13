@@ -1,0 +1,14 @@
+@if (showAltmetric || showPlumx) {
+  <div class="item-page-field metrics-container mb-2">
+    @if (showAltmetric) {
+      <div class="altmetric-container mb-2">
+        <ds-item-page-altmetric-field [item]="item"></ds-item-page-altmetric-field>
+      </div>
+    }
+    @if (showPlumx) {
+      <div class="plumx-container mb-2">
+        <ds-item-page-plumx-field [item]="item"></ds-item-page-plumx-field>
+      </div>
+    }
+  </div>
+}

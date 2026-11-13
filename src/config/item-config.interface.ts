@@ -23,4 +23,10 @@ export interface ItemConfig extends Config {
   metadataLinkViewPopoverData: MetadataLinkViewPopoverDataConfig
 
   showAuthorityRelations: boolean;
+
+  // Third-party metrics badges shown on the simple item page
+  metrics?: {
+    altmetric: { enabled: boolean };
+    plumx: { enabled: boolean };
+  };
 }

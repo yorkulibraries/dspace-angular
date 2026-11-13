@@ -1,0 +1,16 @@
+@if (identifier) {
+  <span
+    class="altmetric-embed"
+    [attr.data-doi]="attributeName === 'data-doi' ? identifier.value : null"
+    [attr.data-handle]="attributeName === 'data-handle' ? identifier.value : null"
+    [attr.data-pmid]="attributeName === 'data-pmid' ? identifier.value : null"
+    [attr.data-isbn]="attributeName === 'data-isbn' ? identifier.value : null"
+    [attr.data-arxiv-id]="attributeName === 'data-arxiv-id' ? identifier.value : null"
+    [attr.data-uri]="attributeName === 'data-uri' ? identifier.value : null"
+    data-hide-no-mentions="true"
+    data-badge-type="medium-donut"
+    data-badge-details="right"
+    data-link-target="_blank"
+    data-condensed="true"
+  ></span>
+}

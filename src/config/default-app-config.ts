@@ -437,6 +437,12 @@ export class DefaultAppConfig implements AppConfig {
     // If true, the search result in item page will display relations based on authority.
     // If false,the search result in item page will display default DSpace relations.
     showAuthorityRelations: false,
+    // Third-party metrics badges on the simple item page. Each badge loads a script from the provider's CDN
+    // and is only shown when the provider knows the item (looked up by DOI, handle, PMID, ISBN, arXiv id or URI).
+    metrics: {
+      altmetric: { enabled: true },
+      plumx: { enabled: true },
+    },
   };
 
   // Community Page Config

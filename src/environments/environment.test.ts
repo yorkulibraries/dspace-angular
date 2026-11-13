@@ -344,6 +344,10 @@ export const environment: BuildConfig = {
       identifierSubtypes: [],
     },
     showAuthorityRelations: false,
+    metrics: {
+      altmetric: { enabled: false },
+      plumx: { enabled: false },
+    },
   },
   community: {
     defaultBrowseTab: 'search',

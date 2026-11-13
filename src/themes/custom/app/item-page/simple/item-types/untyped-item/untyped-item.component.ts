@@ -18,6 +18,7 @@ import { ItemPageDateFieldComponent } from '../../../../../../../app/item-page/s
 import { GenericItemPageFieldComponent } from '../../../../../../../app/item-page/simple/field-components/specific-field/generic/generic-item-page-field.component';
 import { GeospatialItemPageFieldComponent } from '../../../../../../../app/item-page/simple/field-components/specific-field/geospatial/geospatial-item-page-field.component';
 import { ItemPageLicenseFieldComponent } from '../../../../../../../app/item-page/simple/field-components/specific-field/license/item-page-license-field.component';
+import { ItemPageMetricsFieldComponent } from '../../../../../../../app/item-page/simple/field-components/specific-field/metrics/item-page-metrics-field.component';
 import { ThemedItemPageTitleFieldComponent } from '../../../../../../../app/item-page/simple/field-components/specific-field/title/themed-item-page-field.component';
 import { ItemPageUriFieldComponent } from '../../../../../../../app/item-page/simple/field-components/specific-field/uri/item-page-uri-field.component';
 import { UntypedItemComponent as BaseComponent } from '../../../../../../../app/item-page/simple/item-types/untyped-item/untyped-item.component';
@@ -49,6 +50,7 @@ import { ThemedThumbnailComponent } from '../../../../../../../app/thumbnail/the
     ItemPageAbstractFieldComponent,
     ItemPageDateFieldComponent,
     ItemPageLicenseFieldComponent,
+    ItemPageMetricsFieldComponent,
     ItemPageUriFieldComponent,
     MetadataFieldWrapperComponent,
     MiradorViewerComponent,
