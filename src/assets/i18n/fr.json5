@@ -32,10 +32,8 @@
 
   "error-page.description.404": "Page introuvable",
 
-<<<<<<< HEAD
   "error-page.orcid.generic-error": "Une erreur s'est produite lors de la connexion via ORCID. Assurez-vous d'avoir partagé l'adresse de votre compte ORCID avec DSpace. Si l'erreur persiste, contacter l'administrateur.",
 
-=======
   // "error-page.orcid.generic-error": "An error occurred during login via ORCID. Make sure you have verified your ORCID account email address and shared it with DSpace. If the error persists, contact the administrator.",
   // TODO Source message changed - Revise the translation
   "error-page.orcid.generic-error": "Une erreur s'est produite lors de la connexion via ORCID. Assurez-vous d'avoir partagé l'adresse de votre compte ORCID avec DSpace. Si l'erreur persiste, contacter l'administrateur.",
@@ -49,7 +47,7 @@
   "error-page.oidc.email-unverified": "The email address sent to DSpace by your OpenID login provider has not been verified. Please follow the instructions with your authentication provider to verify your email address, and then try to log in again. If you have an existing DSpace account, ensure that the email address you are using with your login provider matches your DSpace user account. If the error persists, contact the administrator",
 
   // "listelement.badge.access-status": "Access status:",
->>>>>>> dspace-10.2
+
   "listelement.badge.access-status": "Statut d'accès:",
 
   "access-status.embargo.listelement.badge": "Restriction temporaire",
