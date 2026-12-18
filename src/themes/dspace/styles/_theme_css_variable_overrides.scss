@@ -33,5 +33,9 @@
     --ds-breadcrumb-link-active-color: #{$white};
     --bs-breadcrumb-divider-color: #{$white};
   }
+
+  .ccLicense-select {
+    min-width: 18.75rem !important;
+  }
 }
 
