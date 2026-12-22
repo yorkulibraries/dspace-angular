@@ -1,31 +1,25 @@
 import {
   AfterViewInit,
   Component,
+  CUSTOM_ELEMENTS_SCHEMA,
   Input,
   OnChanges,
 } from '@angular/core';
 import { Item } from '@dspace/core/shared/item.model';
 
-import {
-  ExternalScriptsNames,
-  ExternalScriptsStatus,
-} from '../../../../../../shared/utils/scripts-loader/external-script.model';
+import { ExternalScriptsNames } from '../../../../../../shared/utils/scripts-loader/external-script.model';
 import { ExternalScriptLoaderService } from '../../../../../../shared/utils/scripts-loader/external-script-loader.service';
 import {
   getFirstMetricsIdentifier,
+  MetricsIdentifier,
   MetricsIdentifierType,
 } from '../metrics-identifiers';
 
 /**
- * The query parameter PlumX uses for each identifier type it supports.
- * See https://plu.mx/plum/developers/widgets
+ * The identifier types PlumX supports. Our names for them are the same as PlumX's.
+ * See https://plumx.elsevier.com/plum/developers/widgets
  */
-const PLUMX_PARAMETERS: Partial<Record<MetricsIdentifierType, string>> = {
-  doi: 'doi',
-  pmid: 'pmid',
-  isbn: 'isbn',
-  arxiv: 'arxiv',
-};
+const PLUMX_IDENTIFIER_TYPES: MetricsIdentifierType[] = ['doi', 'pmid', 'isbn', 'arxiv'];
 
 /**
  * Shows the PlumX "plum print" popup badge for an item, looked up by its first DOI, PMID, ISBN or arXiv id.
@@ -33,35 +27,35 @@ const PLUMX_PARAMETERS: Partial<Record<MetricsIdentifierType, string>> = {
 @Component({
   selector: 'ds-item-page-plumx-field',
   templateUrl: './item-page-plumx-field.component.html',
+  styleUrls: ['./item-page-plumx-field.component.scss'],
+  // <plumx-widget> is a custom element, defined by the PlumX script
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class ItemPagePlumxFieldComponent implements OnChanges, AfterViewInit {
 
   @Input() item: Item;
 
   /**
-   * Link to the item's PlumX page, which the PlumX script turns into the badge
+   * The identifier to look the item up by, undefined if it has none that PlumX supports
    */
-  href: string;
+  identifier: MetricsIdentifier;
+
+  /**
+   * Options for the PlumX widget, which it reads as JSON
+   */
+  readonly widgetConfig = JSON.stringify({ hideWhenEmpty: true, popupDirection: 'right' });
 
   constructor(private scriptLoader: ExternalScriptLoaderService) {
   }
 
   ngOnChanges(): void {
-    const identifier = getFirstMetricsIdentifier(this.item, Object.keys(PLUMX_PARAMETERS) as MetricsIdentifierType[]);
-    this.href = identifier
-      ? `https://plu.mx/plum/a/?${PLUMX_PARAMETERS[identifier.type]}=${encodeURIComponent(identifier.value)}`
-      : undefined;
+    this.identifier = getFirstMetricsIdentifier(this.item, PLUMX_IDENTIFIER_TYPES);
   }
 
   ngAfterViewInit(): void {
-    if (!this.href) {
-      return;
+    if (this.identifier) {
+      // Once the script is loaded the browser draws every <plumx-widget> by itself, also ones added later
+      void this.scriptLoader.load(ExternalScriptsNames.PLUMX);
     }
-    void this.scriptLoader.load(ExternalScriptsNames.PLUMX).then(([result]) => {
-      // On first load the script scans the page by itself; afterwards it has to be re-initialised.
-      if (result.status === ExternalScriptsStatus.ALREADY_LOADED) {
-        (window as any).__plumX?.widgets?.init?.();
-      }
-    });
   }
 }

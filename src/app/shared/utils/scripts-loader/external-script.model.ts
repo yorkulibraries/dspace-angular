@@ -8,7 +8,7 @@ export interface ExternalScript {
 
 export enum ExternalScriptsNames {
   ALTMETRIC = 'altmetric-embed',
-  PLUMX = 'plumx-widget-all',
+  PLUMX = 'plumx-widget',
 }
 
 export enum ExternalScriptsStatus {
@@ -33,6 +33,6 @@ export const ExternalScriptsList: ExternalScript[] = [
   },
   {
     name: ExternalScriptsNames.PLUMX,
-    src: 'https://cdn.plu.mx/widget-all.js',
+    src: 'https://plumx.elsevier.com/widget/plumx-widget.js',
   },
 ];

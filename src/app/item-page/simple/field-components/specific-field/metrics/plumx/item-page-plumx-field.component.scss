@@ -1,0 +1,4 @@
+// When PlumX can't be reached the widget draws an error message, there's no option to turn that off
+:host ::ng-deep plumx-widget [role="alert"] {
+  display: none;
+}
